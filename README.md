@@ -1,6 +1,1 @@
-[Ayuda.html](https://github.com/user-attachments/files/23125170/Ayuda.html)
-[Configuracion.html](https://github.com/user-attachments/files/23125171/Configuracion.html)[SoulSynk.html](https://github.com/user-attachments/files/23125176/SoulSynk.html)
-[SoulPlayList.html](https://github.com/user-attachments/files/23125175/SoulPlayList.html)
-[SoulNature.html](https://github.com/user-attachments/files/23125174/SoulNature.html)
-[SoulNap.html](https://github.com/user-attachments/files/23125173/SoulNap.html)
-[SoulDiary.html](https://github.com/user-attachments/files/23125172/SoulDiary.html)
+
