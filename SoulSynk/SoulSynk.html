@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoulSynk - Apoyo emocional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f5f7fa;
+        }
+        
+        .wave-bg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+        
+        .wave-bg svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 150px;
+        }
+        
+        .wave-bg .shape-fill {
+            fill: #e1e8f0;
+        }
+        
+        .mood-tracker {
+            height: 200px;
+            position: relative;
+        }
+        
+        .mood-bar {
+            position: absolute;
+            bottom: 0;
+            width: 10%;
+            transition: height 0.5s ease;
+            border-radius: 5px 5px 0 0;
+        }
+        
+        .chat-bubble {
+            position: relative;
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 10px;
+            max-width: 80%;
+        }
+        
+        .user-bubble {
+            background-color: #e1e8f0;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .bot-bubble {
+            background-color: #4a90e2;
+            color: white;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .breathing-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: #4a90e2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin: 0 auto;
+            transition: all 1.5s ease-in-out;
+        }
+        
+        .wellness-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .wellness-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .hidden-section {
+            display: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative overflow-x-hidden">
+    <!-- Pantalla de inicio -->
+    <div id="welcome-screen" class="fixed inset-0 bg-gradient-to-b from-blue-50 to-gray-100 flex flex-col items-center justify-center z-50 transition-opacity duration-500">
+        <div class="text-center px-6">
+            <div class="w-32 h-32 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-8">
+                <i class="fas fa-heart text-blue-400 text-5xl"></i>
+            </div>
+            <h1 class="text-4xl font-light text-blue-800 mb-4">SoulSynk</h1>
+            <p class="text-xl text-gray-600 mb-8">Recuerda, no estás solo</p>
+            <button onclick="hideWelcomeScreen()" class="bg-blue-400 hover:bg-blue-500 text-white font-medium py-3 px-8 rounded-full shadow-md transition duration-300 transform hover:scale-105">
+                Comienza
+            </button>
+        </div>
+        <div class="wave-bg">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </div>
+</body>
+</html>
+    <!-- Contenedor principal -->
+    <div id="app-container" class="min-h-screen flex flex-col" style="display: none;">
+        <!-- Barra de navegación -->
+        <header class="bg-white shadow-sm py-4 px-6 flex justify-between items-center">
+            <div class="flex items-center">
+                <i class="fas fa-heart text-blue-400 text-2xl mr-2"></i>
+                <h1 class="text-xl font-semibold text-blue-800">SoulSynk</h1>
+            </div>
+        </header>
+<div id="daily-message-container" class="bg-blue-500 rounded-2xl p-6 mb-6 text-white shadow-md flex items-start justify-between">
+    <div>
+        <h2 class="text-xl font-semibold mb-2">Mensaje del día</h2>
+        <p id="daily-message" class="font-light">
+            Cada pequeño paso que das es una victoria. Celebra tu progreso, por pequeño que parezca.
+        </p>
+    </div>
+    <button onclick="changeDailyMessage()" class="ml-4 bg-white text-blue-500 font-medium py-2 px-4 rounded-lg shadow hover:bg-gray-100 transition">
+        Cambiar mensaje
+    </button>
+</div>
+
+            <!-- Menú principal -->
+            <div class="grid grid-cols-2 gap-4 mb-8">
+                <button onclick="showSection('breathing-section')" class="bg-white rounded-xl p-4 shadow-sm flex flex-col items-center justify-center h-32 hover:bg-blue-50 transition">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-3">
+                        <i class="fas fa-wind text-blue-500 text-xl"></i>
+                    </div>
+                    <span class="text-gray-700 font-medium">Respiración</span>
+                </button>
+                <button onclick="openChat()" class="bg-white rounded-xl p-4 shadow-sm flex flex-col items-center justify-center h-32 hover:bg-blue-50 transition">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-3">
+                        <i class="fas fa-hands-helping text-blue-500 text-xl"></i>
+                    </div>
+                    <span class="text-gray-700 font-medium">Consejero</span>
+                </button>
+                <button onclick="showSection('wellness-section')" class="bg-white rounded-xl p-4 shadow-sm flex flex-col items-center justify-center h-32 hover:bg-blue-50 transition">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-3">
+                        <i class="fas fa-spa text-blue-500 text-xl"></i>
+                    </div>
+                    <span class="text-gray-700 font-medium">Bienestar</span>
+                </button>
+                <button onclick="openDiary()" class="bg-white rounded-xl p-4 shadow-sm flex flex-col items-center justify-center h-32 hover:bg-blue-50 transition">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-3">
+                        <i class="fas fa-chart-line text-blue-500 text-xl"></i>
+                    </div>
+                    <span class="text-gray-700 font-medium">Mi estado</span>
+                </button>
+            </div>
+
+            <!-- Sección de respiración -->
+            <div id="breathing-section" class="hidden-section bg-white rounded-2xl p-6 mb-6 shadow-sm">
+                <div class="flex items-center mb-4">
+                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                        <i class="fas fa-wind text-blue-500"></i>
+                    </div>
+                    <h2 class="text-lg font-semibold text-gray-700">Ejercicios de respiración</h2>
+                </div>
+                
+                <p class="text-gray-600 mb-6">La respiración consciente puede ayudarte a reducir el estrés y la ansiedad. Prueba este ejercicio:</p>
+                
+                <div class="text-center mb-6">
+                    <div id="breathing-circle" class="breathing-circle mb-4">
+                        Inspira
+                    </div>
+                    <p id="breathing-instruction" class="text-gray-700 font-medium">Inspira profundamente por 4 segundos</p>
+                </div>
+                
+                <div class="grid grid-cols-3 gap-4 text-center">
+    <div class="bg-blue-50 p-3 rounded-lg">
+        <p class="text-sm text-gray-500 mb-1">Duración</p>
+        <select id="duration-select" class="w-full border border-gray-300 rounded-lg p-1 text-sm">
+            <option value="30">30 segundos</option>
+            <option value="60">1 minuto</option>
+            <option value="90">1 minuto y medio</option>
+            <option value="120">2 minutos</option>
+            <option value="180">3 minutos</option>
+            <option value="300">5 minutos</option>
+        </select>
+    </div>
+    <div class="bg-blue-50 p-3 rounded-lg">
+        <p class="text-sm text-gray-500 mb-1">Ritmo</p>
+        <select id="rhythm-select" class="w-full border border-gray-300 rounded-lg p-1 text-sm">
+            <option value="4-7-8">4-7-8</option>
+            <option value="3-3-6">3-3-6</option>
+            <option value="5-5-5">5-5-5</option>
+            <option value="6-3-9">6-3-9</option>
+            <option value="2-4-6">2-4-6</option>
+        </select>
+    </div>
+    <div class="bg-blue-50 p-3 rounded-lg">
+        <p class="text-sm text-gray-500">Beneficios</p>
+        <p class="font-semibold">Relajación</p>
+    </div>
+</div>
+
+<!-- Cronómetro -->
+<div id="timer-container" class="text-center mt-4 hidden">
+    <p class="text-gray-600 text-sm">Tiempo restante:</p>
+    <p id="timer" class="text-2xl font-semibold text-blue-600">00:00</p>
+</div>
+
+<!-- Botones -->
+<div class="flex gap-4 mt-6">
+    <button id="start-breathing" onclick="startBreathingExercise()" class="flex-1 bg-blue-500 text-white py-3 rounded-lg font-medium hover:bg-blue-600 transition">
+        Comenzar ejercicio
+    </button>
+    <button id="stop-breathing" onclick="stopBreathingExercise()" class="flex-1 bg-red-500 text-white py-3 rounded-lg font-medium hover:bg-red-600 transition hidden">
+        Terminar ejercicio
+    </button>
+</div>
+
+<!-- Registro de ejercicios -->
+<div id="exercise-log" class="mt-6 hidden bg-blue-50 rounded-lg p-4">
+    <div class="flex justify-between items-center mb-2">
+        <h3 class="font-semibold text-gray-700">Registros de ejercicios</h3>
+        <button onclick="clearExerciseLog()" class="text-red-500 hover:text-red-600">
+            <i class="fas fa-trash"></i>
+        </button>
+    </div>
+    <ul id="log-list" class="text-sm text-gray-600 space-y-2"></ul>
+</div>
+            </div>
+
+            <!-- Sección de consejero (chat) -->
+            <div id="counselor-section" class="hidden-section bg-white rounded-2xl p-6 mb-6 shadow-sm">
+                <div class="flex items-center mb-4">
+                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                        <i class="fas fa-robot text-blue-500"></i>
+                    </div>
+                    <h2 class="text-lg font-semibold text-gray-700">Chat de apoyo</h2>
+                </div>
+                
+                <div id="chat-messages" class="mb-4" style="height: 300px; overflow-y: auto;">
+                    <div class="chat-bubble bot-bubble">
+                        Hola, soy tu asistente de SoulSynk. ¿Cómo te sientes hoy? Puedes hablarme sobre lo que necesites.
+                    </div>
+                </div>
+                
+                <div class="flex">
+                    <input id="chat-input" type="text" placeholder="Escribe tu mensaje..." class="flex-1 border border-gray-200 rounded-l-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                    <button onclick="sendMessage()" class="bg-blue-500 text-white px-4 py-2 rounded-r-lg hover:bg-blue-600 transition">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                
+                <div class="mt-4 grid grid-cols-2 gap-2">
+                    <button onclick="suggestQuestion('Estoy muy estresado')" class="bg-gray-100 text-gray-700 text-sm py-2 px-3 rounded-lg hover:bg-gray-200">
+                        Estoy muy estresado
+                    </button>
+                    <button onclick="suggestQuestion('Me siento triste')" class="bg-gray-100 text-gray-700 text-sm py-2 px-3 rounded-lg hover:bg-gray-200">
+                        Me siento triste
+                    </button>
+                    <button onclick="suggestQuestion('No puedo dormir')" class="bg-gray-100 text-gray-700 text-sm py-2 px-3 rounded-lg hover:bg-gray-200">
+                        No puedo dormir
+                    </button>
+                    <button onclick="suggestQuestion('Tengo mucha ansiedad')" class="bg-gray-100 text-gray-700 text-sm py-2 px-3 rounded-lg hover:bg-gray-200">
+                        Tengo mucha ansiedad
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sección de bienestar -->
+            <div id="wellness-section" class="hidden-section bg-white rounded-2xl p-6 mb-6 shadow-sm">
+                <div class="flex items-center mb-4">
+                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                        <i class="fas fa-spa text-blue-500"></i>
+                    </div>
+                    <h2 class="text-lg font-semibold text-gray-700">Bienestar emocional</h2>
+                </div>
+                
+                <p class="text-gray-600 mb-6">Explora estos recursos para mejorar tu bienestar emocional:</p>
+                
+                <div class="grid gap-4">
+                    <div class="wellness-card bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-5 flex items-center">
+                        <div class="w-12 h-12 bg-blue-200 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-book text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800">Diario de gratitud</h3>
+                            <p class="text-sm text-gray-600">Escribe 3 cosas por las que estés agradecido hoy</p>
+                        </div>
+                        <button onclick="openDiary()" class="ml-auto bg-white text-blue-500 p-2 rounded-full shadow-sm hover:bg-blue-50">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="wellness-card bg-gradient-to-r from-green-50 to-teal-50 rounded-xl p-5 flex items-center">
+                        <div class="w-12 h-12 bg-green-200 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-walking text-green-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800">Caminata consciente</h3>
+                            <p class="text-sm text-gray-600">Guía para conectar con la naturaleza</p>
+                        </div>
+
+                        <button onclick="openNature()" class="ml-auto bg-white text-green-500 p-2 rounded-full shadow-sm hover:bg-green-50">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="wellness-card bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl p-5 flex items-center">
+                        <div class="w-12 h-12 bg-purple-200 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-music text-purple-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800">Meditación guiada</h3>
+                            <p class="text-sm text-gray-600">Relájate con sonidos de la naturaleza</p>
+                        </div>
+                        <button onclick="openRelax()" class="ml-auto bg-white text-purple-500 p-2 rounded-full shadow-sm hover:bg-purple-50">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="wellness-card bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl p-5 flex items-center">
+                        <div class="w-12 h-12 bg-yellow-200 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-bed text-yellow-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800">Rutina de sueño</h3>
+                            <p class="text-sm text-gray-600">Consejos para dormir mejor</p>
+                        </div>
+                        <button onclick="openNap()" class="ml-auto bg-white text-yellow-500 p-2 rounded-full shadow-sm hover:bg-yellow-50">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección de seguimiento emocional -->
+            <div id="mood-section" class="hidden-section bg-white rounded-2xl p-6 mb-6 shadow-sm">
+                <div class="flex items-center mb-4">
+                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                        <i class="fas fa-chart-line text-blue-500"></i>
+                    </div>
+                    <h2 class="text-lg font-semibold text-gray-700">Mi progreso emocional</h2>
+                </div>
+                
+                <div class="mood-tracker flex items-end justify-between mb-4">
+                    <div class="mood-bar bg-blue-300" style="height: 30%; left: 0%;"></div>
+                    <div class="mood-bar bg-blue-400" style="height: 50%; left: 10%;"></div>
+                    <div class="mood-bar bg-blue-500" style="height: 70%; left: 20%;"></div>
+                    <div class="mood-bar bg-blue-400" style="height: 60%; left: 30%;"></div>
+                    <div class="mood-bar bg-blue-300" style="height: 40%; left: 40%;"></div>
+                    <div class="mood-bar bg-blue-500" style="height: 80%; left: 50%;"></div>
+                    <div class="mood-bar bg-blue-600" style="height: 90%; left: 60%;"></div>
+                    <div class="mood-bar bg-blue-400" style="height: 55%; left: 70%;"></div>
+                    <div class="mood-bar bg-blue-500" style="height: 75%; left: 80%;"></div>
+                    <div class="mood-bar bg-blue-600" style="height: 95%; left: 90%;"></div>
+                </div>
+                
+                <div class="flex justify-between text-xs text-gray-500">
+                    <span>Lun</span>
+                    <span>Mar</span>
+                    <span>Mié</span>
+                    <span>Jue</span>
+                    <span>Vie</span>
+                    <span>Sáb</span>
+                    <span>Dom</span>
+                    <span>Lun</span>
+                    <span>Mar</span>
+                    <span>Mié</span>
+                </div>
+                
+                <div class="mt-6">
+                    <h3 class="font-medium text-gray-700 mb-3">¿Cómo te sientes hoy?</h3>
+                    <div class="grid grid-cols-5 gap-2 mb-4">
+                        <button onclick="recordMood('muy-mal')" class="bg-red-100 text-red-500 py-2 rounded-lg hover:bg-red-200">
+                            <i class="fas fa-frown"></i>
+                            <span class="block text-xs mt-1">Muy mal</span>
+                        </button>
+                        <button onclick="recordMood('mal')" class="bg-orange-100 text-orange-500 py-2 rounded-lg hover:bg-orange-200">
+                            <i class="fas fa-meh"></i>
+                            <span class="block text-xs mt-1">Mal</span>
+                        </button>
+                        <button onclick="recordMood('neutral')" class="bg-yellow-100 text-yellow-500 py-2 rounded-lg hover:bg-yellow-200">
+                            <i class="fas fa-meh-blank"></i>
+                            <span class="block text-xs mt-1">Normal</span>
+                        </button>
+                        <button onclick="recordMood('bien')" class="bg-blue-100 text-blue-500 py-2 rounded-lg hover:bg-blue-200">
+                            <i class="fas fa-smile"></i>
+                            <span class="block text-xs mt-1">Bien</span>
+                        </button>
+                        <button onclick="recordMood('muy-bien')" class="bg-green-100 text-green-500 py-2 rounded-lg hover:bg-green-200">
+                            <i class="fas fa-laugh"></i>
+                            <span class="block text-xs mt-1">Muy bien</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <h3 class="font-medium text-gray-700 mb-2">Notas del día</h3>
+                    <textarea class="w-full border border-gray-200 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-300" rows="3" placeholder="Escribe algo sobre tu día..."></textarea>
+                    <button class="mt-2 bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 transition">
+                        Guardar registro
+                    </button>
+                </div>
+            </div>
+
+        <!-- Barra de navegación inferior -->
+        <nav class="bg-white border-t border-gray-100 py-3 px-6 flex justify-around fixed bottom-0 left-0 w-full">
+            <button onclick="showSection('home')" class="text-blue-500 flex flex-col items-center">
+                <i class="fas fa-home text-xl mb-1"></i>
+                <span class="text-xs">Inicio</span>
+            </button>
+            <button onclick="openDiary()" class="text-gray-500 hover:text-blue-500 flex flex-col items-center">
+  <i class="fas fa-book text-xl mb-1"></i>
+  <span class="text-xs">Diario</span>
+</button>
+            <button onclick="openRelax()" class="text-gray-500 hover:text-blue-500 flex flex-col items-center">
+    <i class="fas fa-music text-xl mb-1"></i>
+    <span class="text-xs">Relax</span>
+</button>
+            <button onclick="openSettings()" class="text-gray-500 hover:text-blue-500 flex flex-col items-center">
+                <i class="fas fa-cog text-xl mb-1"></i>
+                <span class="text-xs">Ajustes</span>
+            </button>
+        </nav>
+    </div>
+
+    <script>
+        // Ocultar pantalla de bienvenida
+        function hideWelcomeScreen() {
+            document.getElementById('welcome-screen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('welcome-screen').style.display = 'none';
+                document.getElementById('app-container').style.display = 'flex';
+            }, 500);
+        }
+        
+        // Mostrar sección específica
+        function showSection(section) {
+            // Ocultar todas las secciones primero
+            document.querySelectorAll('.hidden-section').forEach(div => {
+                div.style.display = 'none';
+            });
+            
+            // Mostrar la sección seleccionada
+            if (section === 'home') {
+                // Mostrar solo el mensaje del día y el menú principal
+                document.querySelectorAll('.hidden-section').forEach(div => {
+                    div.style.display = 'none';
+                });
+            } else if (section === 'journal') {
+                alert('Diario - Próximamente');
+            } else if (section === 'relax') {
+                alert('Relax - Próximamente');
+            } else if (section === 'settings') {
+                alert('Ajustes - Próximamente');
+            } else {
+                document.getElementById(section).style.display = 'block';
+                window.scrollTo(0, document.getElementById(section).offsetTop - 20);
+            }
+        }
+        
+        // Simular animación de barras de estado de ánimo
+        window.addEventListener('load', function() {
+            const bars = document.querySelectorAll('.mood-bar');
+            bars.forEach(bar => {
+                const originalHeight = bar.style.height;
+                bar.style.height = '0%';
+                setTimeout(() => {
+                    bar.style.height = originalHeight;
+                }, 100);
+            });
+        });
+        
+        // --------------------- NUEVO EJERCICIO DE RESPIRACIÓN CON GUARDADO ---------------------
+
+let timerInterval;
+let startTime;
+let selectedDuration = 0;
+let isRunning = false;
+
+function startBreathingExercise() {
+    const durationSelect = document.getElementById("duration-select");
+    const rhythmSelect = document.getElementById("rhythm-select");
+    const startButton = document.getElementById("start-breathing");
+    const stopButton = document.getElementById("stop-breathing");
+    const timerContainer = document.getElementById("timer-container");
+    const timerDisplay = document.getElementById("timer");
+
+    selectedDuration = parseInt(durationSelect.value);
+    const rhythm = rhythmSelect.value;
+
+    // Mostrar cronómetro y botón rojo
+    timerContainer.classList.remove("hidden");
+    stopButton.classList.remove("hidden");
+
+    isRunning = true;
+    startTime = Date.now();
+    let remainingTime = selectedDuration;
+
+    timerDisplay.textContent = formatTime(remainingTime);
+
+    timerInterval = setInterval(() => {
+        remainingTime--;
+        timerDisplay.textContent = formatTime(remainingTime);
+
+        if (remainingTime <= 0) {
+            clearInterval(timerInterval);
+            finishExercise(selectedDuration, rhythm, true);
+        }
+    }, 1000);
+}
+
+function stopBreathingExercise() {
+    const rhythm = document.getElementById("rhythm-select").value;
+    const elapsedTime = Math.round((Date.now() - startTime) / 1000);
+    clearInterval(timerInterval);
+    finishExercise(elapsedTime, rhythm, false);
+}
+
+function finishExercise(duration, rhythm, completed) {
+    const timerContainer = document.getElementById("timer-container");
+    const stopButton = document.getElementById("stop-breathing");
+
+    timerContainer.classList.add("hidden");
+    stopButton.classList.add("hidden");
+
+    isRunning = false;
+    addExerciseLog(duration, rhythm);
+}
+
+function formatTime(seconds) {
+    const min = Math.floor(seconds / 60);
+    const sec = seconds % 60;
+    return `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+}
+
+// Registro de ejercicios con almacenamiento local
+function addExerciseLog(duration, rhythm) {
+    const logContainer = document.getElementById("exercise-log");
+    const logList = document.getElementById("log-list");
+    const date = new Date().toLocaleString("es-ES", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+    });
+
+    const logData = { duration, rhythm, date };
+
+    // Guardar en localStorage
+    let logs = JSON.parse(localStorage.getItem("breathingLogs")) || [];
+    logs.push(logData);
+    localStorage.setItem("breathingLogs", JSON.stringify(logs));
+
+    renderLogs(); // Mostrar registros actualizados
+    logContainer.classList.remove("hidden");
+}
+
+function clearExerciseLog() {
+    localStorage.removeItem("breathingLogs");
+    renderLogs();
+}
+
+// Mostrar los registros almacenados al cargar la página
+window.addEventListener("load", renderLogs);
+
+function renderLogs() {
+    const logContainer = document.getElementById("exercise-log");
+    const logList = document.getElementById("log-list");
+
+    let logs = JSON.parse(localStorage.getItem("breathingLogs")) || [];
+    logList.innerHTML = "";
+
+    if (logs.length === 0) {
+        logContainer.classList.add("hidden");
+        return;
+    }
+
+    logs.forEach((log) => {
+        const item = document.createElement("li");
+        item.innerHTML = `<strong>${formatTime(log.duration)}</strong> — Ritmo ${log.rhythm} — ${log.date}`;
+        logList.appendChild(item);
+    });
+
+    logContainer.classList.remove("hidden");
+}
+        
+        // Chatbot
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            
+            if (message) {
+                addMessage(message, 'user');
+                input.value = '';
+                
+                // Respuesta del bot
+                setTimeout(() => {
+                    const botResponse = generateBotResponse(message);
+                    addMessage(botResponse, 'bot');
+                }, 1000);
+            }
+        }
+        
+        function suggestQuestion(question) {
+            document.getElementById('chat-input').value = question;
+        }
+        
+        function addMessage(message, sender) {
+            const chatContainer = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-bubble ${sender}-bubble`;
+            messageDiv.textContent = message;
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+        
+        function generateBotResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('hola') || lowerMessage.includes('buenos días') || lowerMessage.includes('buenas tardes')) {
+                return 'Hola, ¿cómo estás hoy? ¿Hay algo en lo que pueda ayudarte?';
+            } else if (lowerMessage.includes('estresado') || lowerMessage.includes('estrés')) {
+                return 'Entiendo que te sientes estresado. ¿Has probado con ejercicios de respiración? Pueden ayudar a reducir el estrés. También podrías intentar dar un pequeño paseo o escuchar música relajante.';
+            } else if (lowerMessage.includes('triste') || lowerMessage.includes('deprimido')) {
+                return 'Lamento escuchar que te sientes triste. Es importante recordar que todos pasamos por momentos difíciles. ¿Te gustaría hablar sobre lo que te está molestando? También podrías probar escribir tus sentimientos en un diario.';
+            } else if (lowerMessage.includes('ansiedad') || lowerMessage.includes('ansioso')) {
+                return 'La ansiedad puede ser abrumadora. Una técnica que puede ayudar es el método 5-4-3-2-1: identifica 5 cosas que puedes ver, 4 que puedes tocar, 3 que puedes oír, 2 que puedes oler y 1 que puedes saborear. Esto ayuda a conectar con el presente.';
+            } else if (lowerMessage.includes('dormir') || lowerMessage.includes('insomnio')) {
+                return 'Los problemas de sueño pueden ser difíciles. Intenta establecer una rutina relajante antes de dormir, evita pantallas al menos una hora antes y mantén tu habitación fresca y oscura. ¿Has probado con sonidos relajantes o meditaciones guiadas para dormir?';
+            } else if (lowerMessage.includes('gracias')) {
+                return 'De nada, estoy aquí para ayudarte. ¿Hay algo más en lo que pueda asistirte?';
+            } else if (lowerMessage.includes('adiós') || lowerMessage.includes('chao') || lowerMessage.includes('nos vemos')) {
+                return 'Hasta luego, recuerda que siempre puedes volver cuando lo necesites. Cuídate mucho.';
+            } else {
+                const randomResponses = [
+                    'Entiendo cómo te sientes. ¿Puedes contarme más sobre eso?',
+                    'Eso suena difícil. ¿Qué crees que podría ayudarte a sentirte mejor?',
+                    'Todos pasamos por momentos difíciles. ¿Has probado alguna técnica de relajación?',
+                    'Gracias por compartir eso conmigo. ¿Hay algo específico que te gustaría trabajar?',
+                    'Parece que estás pasando por un momento complicado. ¿Quieres que exploremos juntos algunas estrategias para sentirte mejor?'
+                ];
+                return randomResponses[Math.floor(Math.random() * randomResponses.length)];
+            }
+        }
+        
+        // Permitir enviar mensaje con Enter
+        document.getElementById('chat-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        // Registrar estado de ánimo
+        function recordMood(mood) {
+            let message = '';
+            const today = new Date().toLocaleDateString('es-ES', { weekday: 'long' });
+            
+            switch(mood) {
+                case 'muy-mal':
+                    message = `Has registrado que hoy (${today}) te sientes muy mal. Lamento escuchar eso. ¿Quieres hablar sobre lo que te está afectando?`;
+                    break;
+                case 'mal':
+                    message = `Has registrado que hoy (${today}) te sientes mal. Los días difíciles pasarán. ¿Hay algo que creas que podría ayudarte a sentirte un poco mejor?`;
+                    break;
+                case 'neutral':
+                    message = `Has registrado que hoy (${today}) te sientes normal. A veces la neutralidad es un buen punto de partida. ¿Hay algo que te gustaría hacer para mejorar tu día?`;
+                    break;
+                case 'bien':
+                    message = `Has registrado que hoy (${today}) te sientes bien. ¡Me alegra saberlo! ¿Qué ha contribuido a que te sientas así?`;
+                    break;
+                case 'muy-bien':
+                    message = `Has registrado que hoy (${today}) te sientes muy bien. ¡Eso es maravilloso! Disfruta de este buen momento.`;
+                    break;
+            }
+            alert(message);
+            }
+            function openDiary() {
+            window.location.href = "SoulDiary.html"; // cambia a la ruta real del archivo
+            }
+            function openRelax() {
+    window.location.href = "SoulPlayList.html"; // cambia el nombre si tu playlist tiene otro archivo .html
+}
+
+function openSettings() {
+    window.location.href = "Configuracion.html"; // cambia el nombre si tu playlist tiene otro archivo .html
+}
+
+function openNature() {
+    window.location.href = "SoulNature.html"; // cambia el nombre si tu playlist tiene otro archivo .html
+}
+
+function openNap() {
+    window.location.href = "SoulNap.html"; // cambia el nombre si tu playlist tiene otro archivo .html
+}
+        
+// Mensajes del día por emoción
+const messages = [
+    { text: "Hoy puede ser un día difícil, pero respira y sigue adelante.", mood: 'tristeza' },
+    { text: "Sientes ira, recuerda que controlar tu reacción es poder.", mood: 'ira' },
+    { text: "La desesperación puede aparecer, tómate un momento para calmarte.", mood: 'desesperación' },
+    { text: "El estrés puede ser abrumador. Prueba ejercicios de respiración.", mood: 'estrés' },
+    { text: "El miedo es natural, pero no dejes que te detenga.", mood: 'miedo' },
+    { text: "La angustia puede sentirse intensa, respira y date un momento.", mood: 'angustia' },
+    { text: "La ansiedad te rodea, enfócate en el presente y haz pequeñas pausas.", mood: 'ansiedad' },
+    { text: "La soledad puede pesar, conecta con alguien de confianza.", mood: 'soledad' },
+    { text: "El sufrimiento es parte de la vida, pero recuerda que pasará.", mood: 'sufrimiento' },
+    { text: "La culpa puede ser dura, reflexiona y aprende de tus acciones.", mood: 'culpa' },
+    { text: "La nostalgia puede traer recuerdos, acéptalos y sonríe por lo vivido.", mood: 'nostalgia' },
+    { text: "La pereza puede invadir, empieza con un pequeño paso hoy.", mood: 'pereza' },
+    { text: "La envidia puede aparecer, enfócate en tus propias metas.", mood: 'envidia' },
+    { text: "La avaricia no llena, comparte y encuentra satisfacción en dar.", mood: 'avaricia' },
+    { text: "La soberbia puede aislarte, recuerda ser humilde y escuchar.", mood: 'soberbia' },
+    { text: "Los celos pueden surgir, confía y comunica tus emociones.", mood: 'celos' },
+    { text: "La hostilidad puede dañar, respira y responde con calma.", mood: 'hostilidad' },
+    { text: "La antipatía puede aparecer, trata de entender a los demás.", mood: 'antipatía' },
+    { text: "El duelo duele, permítete sentir y sanar con paciencia.", mood: 'duelo' },
+    { text: "La depresión puede ser pesada, busca apoyo y cuida de ti.", mood: 'depresión' },
+    { text: "La aversión puede limitar, trata de ver otras perspectivas.", mood: 'aversión' },
+    { text: "El rechazo duele, recuerda tu valor y sigue adelante.", mood: 'rechazo' },
+    { text: "El rencor pesa, intenta soltar y liberar tu corazón.", mood: 'rencor' },
+    { text: "El pánico puede aparecer, respira profundo y busca calma.", mood: 'pánico' }
+];
+
+// Colores de fondo por emoción
+const moodColors = {
+    'tristeza': '#5DADE2',
+    'ira': '#E74C3C',
+    'desesperación': '#AF7AC5',
+    'estrés': '#F5B041',
+    'miedo': '#34495E',
+    'angustia': '#E67E22',
+    'ansiedad': '#F39C12',
+    'soledad': '#85C1E9',
+    'sufrimiento': '#A93226',
+    'culpa': '#C0392B',
+    'nostalgia': '#7FB3D5',
+    'pereza': '#BDC3C7',
+    'envidia': '#27AE60',
+    'avaricia': '#F1C40F',
+    'soberbia': '#8E44AD',
+    'celos': '#D35400',
+    'hostilidad': '#922B21',
+    'antipatía': '#6C3483',
+    'duelo': '#2E4053',
+    'depresión': '#5D6D7E',
+    'aversión': '#873600',
+    'rechazo': '#C0392B',
+    'rencor': '#A93226',
+    'pánico': '#7B241C'
+};
+
+// Función para cambiar el mensaje y el color de fondo
+function changeDailyMessage() {
+    const randomIndex = Math.floor(Math.random() * messages.length);
+    const msg = messages[randomIndex];
+    const container = document.getElementById('daily-message-container');
+    const messageText = document.getElementById('daily-message');
+
+    messageText.textContent = msg.text;
+    container.style.backgroundColor = moodColors[msg.mood];
+}
+
+function openChat() {
+    window.location.href = "https://ai.studio/apps/drive/1SNqzJ51rd8ZLqapopMithELA5llycY7Y"; // cambia el nombre si tu playlist tiene otro archivo .html
+}
+    </script>
+</body>
+</html>

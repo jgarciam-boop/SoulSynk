@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rutina de sueño - Consejos para dormir mejor</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0a043c, #3c1c78);
+      color: #f5f5f5;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 80px 20px 40px;
+      animation: fadeInDown 2s ease;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      color: #a29bfe;
+      text-shadow: 0 0 10px rgba(162, 155, 254, 0.6);
+    }
+
+    header h2 {
+      font-weight: 300;
+      color: #dcdde1;
+      margin-top: 10px;
+    }
+
+    section {
+      max-width: 900px;
+      margin: 60px auto;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(6px);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease, background 0.3s ease;
+      animation: fadeIn 2s ease;
+    }
+
+    section:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    h3 {
+      color: #9c88ff;
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      text-shadow: 0 0 8px rgba(156, 136, 255, 0.6);
+    }
+
+    p {
+      line-height: 1.8;
+      color: #f1f2f6;
+      margin-bottom: 20px;
+    }
+
+    ul {
+      margin-left: 20px;
+      color: #dcdde1;
+    }
+
+    li {
+      margin: 10px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      color: #dcdde1;
+      font-size: 0.9rem;
+    }
+
+    .tip-card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 20px 0;
+      transition: background 0.3s ease;
+    }
+
+    .tip-card:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .floating-moon {
+      position: absolute;
+      top: 40px;
+      right: 80px;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle at 30% 30%, #f5f6fa, #dcdde1);
+      border-radius: 50%;
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.5);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .stars {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .stars span {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+  <div class="floating-moon"></div>
+  <header>
+    <h1>Rutina de sueño</h1>
+    <h2>Consejos para dormir mejor</h2>
+  </header>
+
+  <section>
+    <h3>Introducción</h3>
+    <p>El sueño es una parte esencial de nuestra salud mental y física. Una buena rutina nocturna puede marcar la diferencia entre un descanso reparador y noches de insomnio. Esta guía te enseñará a crear hábitos saludables para mejorar tu descanso.</p>
+  </section>
+
+  <section>
+    <h3>Beneficios de una buena rutina de sueño</h3>
+    <ul>
+      <li>Mejora la concentración y el estado de ánimo.</li>
+      <li>Refuerza el sistema inmunológico.</li>
+      <li>Reduce el estrés y la ansiedad.</li>
+      <li>Favorece el equilibrio hormonal y la energía diaria.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Consejos para dormir mejor</h3>
+    <div class="tip-card"><strong>1. Establece un horario fijo:</strong> Acuéstate y levántate siempre a la misma hora, incluso los fines de semana.</div>
+    <div class="tip-card"><strong>2. Crea un ambiente relajante:</strong> Mantén la habitación oscura, silenciosa y a temperatura agradable.</div>
+    <div class="tip-card"><strong>3. Evita pantallas:</strong> Apaga dispositivos electrónicos al menos 30 minutos antes de dormir.</div>
+    <div class="tip-card"><strong>4. Rutina relajante:</strong> Practica meditación, lectura tranquila o respiración profunda antes de dormir.</div>
+    <div class="tip-card"><strong>5. Cuida tu alimentación:</strong> Evita comidas pesadas, cafeína o alcohol en la noche.</div>
+    <div class="tip-card"><strong>6. Haz ejercicio moderado:</strong> La actividad física regular mejora la calidad del sueño.</div>
+  </section>
+
+  <section>
+    <h3>Ejercicio de respiración antes de dormir</h3>
+    <p>Intenta este sencillo ejercicio: Inhala profundamente durante 4 segundos, retén el aire 7 segundos y exhala lentamente durante 8 segundos. Repite el ciclo 5 veces. Este patrón ayuda a reducir la frecuencia cardíaca y preparar al cuerpo para el descanso.</p>
+  </section>
+
+  <section>
+    <h3>Errores comunes al intentar dormir</h3>
+    <ul>
+      <li>Usar el celular o ver televisión justo antes de dormir.</li>
+      <li>Beber café o bebidas energéticas en la tarde.</li>
+      <li>Intentar dormir con preocupaciones activas en la mente.</li>
+      <li>Pasar más de 20 minutos despierto en la cama (si ocurre, levántate y haz algo relajante).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Conclusión</h3>
+    <p>Descansar bien es una de las formas más simples y poderosas de cuidar tu salud mental. Recuerda: dormir no es un lujo, es una necesidad. Empieza hoy a construir tu rutina de sueño y notarás la diferencia en tu energía y bienestar emocional.</p>
+  </section>
+
+  <footer>
+    <p>© 2025 Rutina de sueño | Guía para dormir mejor</p>
+  </footer>
+
+  <script>
+    const starsContainer = document.getElementById('stars');
+    const totalStars = 100;
+
+    for (let i = 0; i < totalStars; i++) {
+      const star = document.createElement('span');
+      const size = Math.random() * 3 + 1;
+      const posX = Math.random() * window.innerWidth;
+      const posY = Math.random() * window.innerHeight;
+      const delay = Math.random() * 3;
+
+      star.style.width = `${size}px`;
+      star.style.height = `${size}px`;
+      star.style.left = `${posX}px`;
+      star.style.top = `${posY}px`;
+      star.style.animationDelay = `${delay}s`;
+
+      starsContainer.appendChild(star);
+    }
+  </script>
+  <!-- Botón Volver al inicio -->
+<div style="display:flex;justify-content:center;margin:40px 0;">
+  <a href="SoulSynk.html" class="btn-return">
+    Volver al inicio
+  </a>
+</div>
+
+<style>
+  .btn-return {
+    position: relative;
+    display: inline-block;
+    padding: 16px 32px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(45deg, #3c1c78, #5a3fc0, #7b5fd1);
+    border-radius: 16px;
+    text-decoration: none;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 20px rgba(60,28,120,0.4);
+  }
+
+  .btn-return::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: rgba(255,255,255,0.15);
+    transform: rotate(45deg) translate(-100%, -100%);
+    transition: transform 0.5s;
+  }
+
+  .btn-return:hover::before {
+    transform: rotate(45deg) translate(100%, 100%);
+  }
+
+  .btn-return:hover {
+    transform: scale(1.08) rotate(-1deg);
+    box-shadow: 0 12px 30px rgba(60,28,120,0.6);
+  }
+
+  .btn-return:active {
+    transform: scale(0.96);
+    box-shadow: 0 4px 12px rgba(60,28,120,0.5);
+  }
+</style>
+</body>
+</html>

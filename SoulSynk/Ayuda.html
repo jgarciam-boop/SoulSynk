@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayuda - SoulSynk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #f5f7fa;
+      color: #1f2937;
+    }
+
+    .accordion-section {
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .accordion-header {
+      cursor: pointer;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #1d4ed8;
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 1.5rem;
+      font-size: 0.95rem;
+      color: #4b5563;
+      line-height: 1.6;
+    }
+
+    .accordion-content p, .accordion-content li {
+      margin: 0.5rem 0;
+    }
+
+    .accordion-content ul {
+      padding-left: 1.2rem;
+    }
+
+    .rotate {
+      transform: rotate(90deg);
+    }
+
+    .contact-icons a {
+      display: inline-flex;
+      align-items: center;
+      margin-right: 1rem;
+      color: #1d4ed8;
+      font-size: 1.2rem;
+      transition: color 0.3s;
+    }
+
+    .contact-icons a:hover {
+      color: #2563eb;
+    }
+
+    nav button span {
+      font-size: 0.7rem;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen pb-24 relative">
+  <!-- Header -->
+  <header class="bg-white shadow-sm py-4 px-6 flex items-center">
+    <button onclick="openSettings()" class="mr-4 text-gray-600">
+      <i class="fas fa-arrow-left text-xl"></i>
+    </button>
+    <div class="flex items-center">
+      <i class="fas fa-question-circle text-blue-400 text-2xl mr-2"></i>
+      <h1 class="text-xl font-semibold text-blue-800">Ayuda</h1>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="p-6">
+
+    <!-- Centro de ayuda -->
+    <div class="accordion-section">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span><i class="fas fa-info-circle mr-2"></i>Centro de ayuda</span>
+        <i class="fas fa-chevron-right transition-transform"></i>
+      </div>
+      <div class="accordion-content">
+        <p>Bienvenido al Centro de Ayuda de <strong>SoulSynk</strong>. Aquí encontrarás información sobre cómo usar la plataforma, resolver dudas frecuentes y comunicarte con soporte si lo necesitas.</p>
+      </div>
+    </div>
+
+    <!-- Términos y Condiciones -->
+    <div class="accordion-section">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span><i class="fas fa-file-contract mr-2"></i>Términos y Condiciones</span>
+        <i class="fas fa-chevron-right transition-transform"></i>
+      </div>
+      <div class="accordion-content">
+        <p style="white-space: pre-line;">
+TÉRMINOS Y CONDICIONES DE USO – SOULSYNK
+Última actualización: 19 de octubre de 2025
+
+1. Aceptación de los Términos
+El presente documento establece los Términos y Condiciones que regulan el acceso y uso del sitio web SoulSynk (en adelante, “el Sitio”), propiedad de la empresa SoulSynk (en adelante, “la Compañía”, “nosotros” o “nuestro”), accesible a través de www.soulsynk.com. Al ingresar, navegar o utilizar este Sitio, el usuario (en adelante, “Usted”) acepta plenamente y sin reservas estos Términos y Condiciones. Si no está de acuerdo con alguna de las disposiciones aquí contenidas, deberá abstenerse de utilizar el Sitio y sus servicios.
+
+2. Definiciones
+Afiliado: Persona jurídica o natural que ejerce control, es controlada o está bajo control común con la Compañía.
+Compañía: Hace referencia a SoulSynk, responsable de la administración del Sitio Web.
+Servicio: Hace referencia a todas las funcionalidades, secciones, herramientas y contenidos ofrecidos en el sitio web www.soulsynk.com.
+Usuario: Persona natural mayor de edad que accede o utiliza el Servicio.
+Dispositivo: Cualquier equipo electrónico desde el cual se acceda al Sitio, como un computador, tableta o teléfono móvil.
+Sitio Web: Plataforma digital de SoulSynk disponible en www.soulsynk.com.
+
+3. Condiciones de Uso
+El acceso y uso del Sitio están condicionados a la aceptación y cumplimiento de los presentes Términos y Condiciones, así como de la Política de Privacidad de SoulSynk. El Usuario declara y garantiza que tiene al menos 18 años de edad. SoulSynk no autoriza el uso del Servicio a menores de edad. El Usuario se compromete a hacer un uso adecuado, responsable y lícito del Sitio, de conformidad con la legislación colombiana, la moral, el orden público y los presentes Términos.
+
+4. Política de Privacidad
+El tratamiento de los datos personales suministrados por el Usuario se realizará conforme a la Política de Privacidad de SoulSynk, la cual describe los procedimientos para la recopilación, uso, almacenamiento y protección de la información personal, en cumplimiento de la Ley 1581 de 2012 y el Decreto 1377 de 2013 sobre protección de datos personales en Colombia.
+
+5. Enlaces a Sitios de Terceros
+El Sitio puede contener enlaces o referencias a sitios web externos que son operados por terceros. SoulSynk no controla ni asume responsabilidad alguna por el contenido, políticas de privacidad o prácticas de dichos sitios. El acceso a estos enlaces será bajo responsabilidad exclusiva del Usuario, quien debe revisar los términos y condiciones aplicables a cada sitio externo.
+
+6. Terminación del Acceso
+SoulSynk podrá suspender o cancelar en cualquier momento, sin previo aviso, el acceso del Usuario al Sitio en caso de:
+- Incumplimiento de estos Términos y Condiciones.
+- Uso indebido, ilegal o no autorizado del Servicio.
+- Causas de fuerza mayor o mantenimiento del sistema.
+La terminación no otorgará derecho a indemnización alguna por parte de la Compañía.
+
+7. Limitación de Responsabilidad
+SoulSynk no será responsable por:
+- Daños directos o indirectos, incidentales o consecuenciales derivados del uso o imposibilidad de uso del Sitio.
+- Fallas técnicas, interrupciones, errores, virus u otros elementos dañinos que puedan afectar el sistema del Usuario.
+- Inexactitudes o errores en los contenidos publicados por terceros.
+En cualquier caso, la responsabilidad total de la Compañía no excederá el valor efectivamente pagado por el Usuario por el uso del Servicio o, en su defecto, cien dólares estadounidenses (USD 100).
+
+8. Exención de Garantías
+El Sitio se ofrece “tal cual” y “según disponibilidad”, sin garantías de ningún tipo, expresas o implícitas. La Compañía no garantiza que el Servicio:
+- Cumpla con las expectativas específicas del Usuario.
+- Esté libre de errores o interrupciones.
+- Sea compatible con otros sistemas o dispositivos.
+- Esté libre de virus, malware u otros componentes dañinos.
+
+9. Propiedad Intelectual
+Todos los contenidos del Sitio (textos, logotipos, imágenes, gráficos, videos, íconos, código fuente, etc.) son propiedad exclusiva de SoulSynk o de sus respectivos titulares y están protegidos por la legislación colombiana y tratados internacionales sobre derechos de autor y propiedad industrial. Se prohíbe su reproducción, distribución o modificación sin autorización previa y por escrito de la Compañía.
+
+10. Legislación Aplicable y Jurisdicción
+Estos Términos se regirán e interpretarán de acuerdo con las leyes de la República de Colombia. Cualquier controversia derivada del uso del Sitio o de los presentes Términos será resuelta ante los tribunales competentes de la ciudad de Bogotá D.C.
+
+11. Solución de Controversias
+En caso de conflicto, el Usuario se compromete a intentar una solución directa y amistosa contactando primero a SoulSynk a través de los canales de atención indicados. De no lograrse acuerdo, las partes podrán acudir a los mecanismos alternativos de solución de conflictos previstos en la legislación colombiana.
+
+12. Modificaciones a los Términos y Condiciones
+SoulSynk se reserva el derecho de modificar o actualizar estos Términos en cualquier momento. Cualquier cambio material será notificado con una antelación razonable, y se entenderá aceptado si el Usuario continúa utilizando el Servicio después de su publicación.
+
+13. Divisibilidad y Renuncia
+Si alguna disposición de estos Términos se considera inválida o inaplicable, las demás conservarán plena validez. La falta de ejercicio de un derecho no se considerará renuncia al mismo.
+
+© 2025 SoulSynk – Todos los derechos reservados.
+        </p>
+      </div>
+    </div>
+
+    <!-- Contactar soporte -->
+    <div class="accordion-section">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span><i class="fas fa-headset mr-2"></i>Contactar soporte</span>
+        <i class="fas fa-chevron-right transition-transform"></i>
+      </div>
+      <div class="accordion-content">
+        <p>Si necesitas ayuda o deseas comunicarte con nuestro equipo, puedes hacerlo a través de:</p>
+        <div class="contact-icons mt-3">
+          <a href="mailto:soulsynk@gmail.com" title="Correo"><i class="fas fa-envelope"></i></a>
+          <a href="https://www.soulsynk.com" target="_blank" title="Sitio Web"><i class="fas fa-globe"></i></a>
+          <a href="https://www.tiktok.com/@soulsynk" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="https://www.facebook.com/SoulSynk" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+          <a href="https://www.instagram.com/soulsynk.app" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Política de Privacidad -->
+    <div class="accordion-section">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span><i class="fas fa-user-shield mr-2"></i>Política de Privacidad</span>
+        <i class="fas fa-chevron-right transition-transform"></i>
+      </div>
+      <div class="accordion-content">
+        <p style="white-space: pre-line;">
+POLÍTICA DE PRIVACIDAD – SOULSYNK
+Última actualización: 19 de octubre de 2025
+
+1. Introducción
+La presente Política de Privacidad establece los términos bajo los cuales SoulSynk (en adelante, “la Compañía”, “nosotros” o “nuestro”) utiliza, protege y trata la información personal proporcionada por los usuarios al utilizar el sitio web www.soulsynk.com (en adelante, “el Sitio”). SoulSynk se compromete con la protección, confidencialidad y seguridad de los datos personales de sus usuarios, en cumplimiento de la legislación colombiana vigente, especialmente la Ley 1581 de 2012, el Decreto 1377 de 2013 y demás normas relacionadas con la protección de datos personales.
+
+2. Información que se recopila
+SoulSynk podrá recopilar la siguiente información personal:
+- Nombre completo.
+- Información de contacto (correo electrónico o número de teléfono).
+- Información demográfica o de ubicación general.
+- Datos necesarios para procesar pedidos, entregas o facturación, si aplica.
+
+La información recolectada será tratada bajo los principios de legalidad, libertad, veracidad, finalidad, transparencia, acceso y confidencialidad.
+
+3. Finalidad del tratamiento de la información
+La información personal suministrada por el usuario será utilizada exclusivamente para:
+- Mantener un registro de usuarios y de transacciones realizadas.
+- Prestar y mejorar los servicios ofrecidos en el Sitio.
+- Enviar información promocional, ofertas, actualizaciones o novedades relacionadas con los servicios de SoulSynk.
+- Gestionar consultas, solicitudes o reclamos.
+- Cumplir obligaciones legales, contractuales o administrativas derivadas del uso del Sitio.
+
+4. Seguridad de la información
+SoulSynk adopta medidas técnicas, administrativas y organizacionales necesarias para garantizar la seguridad de los datos personales, evitando pérdida, acceso no autorizado, alteración o divulgación indebida.
+
+5. Uso de cookies
+El Sitio utiliza cookies para mejorar la experiencia del usuario y optimizar el funcionamiento. Tipos:
+- Cookies de análisis: conocer qué páginas se visitan y frecuencia.
+- Cookies funcionales: personalización del sitio.
+- Cookies publicitarias: mostrar contenidos relevantes.
+
+6. Enlaces a sitios web de terceros
+El Sitio puede contener enlaces a páginas de terceros. SoulSynk no tiene responsabilidad sobre dichos sitios ni sus políticas de privacidad.
+
+7. Derechos de los titulares de la información
+- Conocer, actualizar y rectificar sus datos.
+- Solicitar prueba de la autorización para el tratamiento.
+- Ser informado sobre el uso de sus datos.
+- Presentar quejas ante la SIC.
+- Revocar autorización o solicitar supresión de datos.
+- Acceder gratuitamente a sus datos personales.
+
+8. Cesión y transferencia de datos
+SoulSynk no venderá ni cederá los datos personales sin consentimiento previo, salvo obligación legal.
+
+9. Cambios en la Política de Privacidad
+SoulSynk se reserva el derecho de modificar o actualizar esta política. Se recomienda revisar periódicamente.
+
+10. Vigencia
+Esta Política de Privacidad entra en vigencia a partir del 19 de octubre de 2025.
+© 2025 SoulSynk – Todos los derechos reservados.
+        </p>
+      </div>
+    </div>
+
+    <!-- Preguntas frecuentes -->
+    <div class="accordion-section">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span><i class="fas fa-comments mr-2"></i>Preguntas frecuentes</span>
+        <i class="fas fa-chevron-right transition-transform"></i>
+      </div>
+      <div class="accordion-content">
+        <ul class="space-y-3">
+          <li><strong>1. ¿Qué es SoulSynk?</strong><br>Plataforma de apoyo emocional y hábitos saludables para tu bienestar mental.</li>
+          <li><strong>2. ¿SoulSynk reemplaza a un psicólogo?</strong><br>No, es un complemento para tu bienestar, no sustituye atención profesional.</li>
+          <li><strong>3. ¿Cómo protege SoulSynk mis datos personales?</strong><br>Siguiendo la Política de Privacidad y la Ley 1581 de 2012.</li>
+          <li><strong>4. ¿Puedo usar SoulSynk sin Internet?</strong><br>Algunas funciones básicas sí, pero se requiere conexión para contenido en línea.</li>
+          <li><strong>5. ¿Cómo comunicarme con soporte?</strong><br>Correo <a href="mailto:soulsynk@gmail.com">soulsynk@gmail.com</a> o redes sociales oficiales.</li>
+        </ul>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Menú inferior -->
+  <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 py-3 px-6 flex justify-around">
+    <button onclick="openMain()" class="text-gray-500 hover:text-blue-500 flex flex-col items-center">
+      <i class="fas fa-home text-xl mb-1"></i>
+      <span>Inicio</span>
+    </button>
+    <button onclick="openDiary()" class="text-gray-500 hover:text-blue-500 flex flex-col items-center">
+      <i class="fas fa-book text-xl mb-1"></i>
+      <span>Diario</span>
+    </button>
+    <button onclick="openRelax()" class="text-gray-500 hover:text-blue-500 flex flex-col items-center">
+      <i class="fas fa-music text-xl mb-1"></i>
+      <span>Relax</span>
+    </button>
+    <button onclick="openSettings()" class="text-gray-500 hover:text-blue-500 flex flex-col items-center">
+      <i class="fas fa-cog text-xl mb-1"></i>
+      <span>Ajustes</span>
+    </button>
+  </nav>
+
+  <!-- Scripts -->
+  <script>
+    function toggleAccordion(header) {
+      const content = header.nextElementSibling;
+      const icon = header.querySelector('i.fas.fa-chevron-right');
+      if (content.style.maxHeight){
+        content.style.maxHeight = null;
+        icon.classList.remove('rotate');
+      } else {
+        content.style.maxHeight = content.scrollHeight + "px";
+        icon.classList.add('rotate');
+      }
+    }
+
+    function openMain() { window.location.href = "SoulSynk.html"; }
+    function openDiary() { window.location.href = "SoulDiary.html"; }
+    function openRelax() { window.location.href = "SoulPlayList.html"; }
+    function openSettings() { window.location.href = "Configuracion.html"; }
+  </script>
+</body>
+</html>

@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Caminata consciente — Guía de salud mental</title>
+  <meta name="description" content="Caminata consciente: guía práctica, ejercicios y herramientas para conectar con la naturaleza y cuidar la salud mental." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* -----------------------------
+       Variables y reset
+       ----------------------------- */
+    :root{
+      --bg-1: #f3fbf6;
+      --bg-2: #e9f7ef;
+      --green-1:#2f855a; /* accent */
+      --green-2:#63b36e;
+      --green-3:#9ad3a2;
+      --card:#ffffff;
+      --muted:#55686b;
+      --glass: rgba(255,255,255,0.65);
+      --radius:16px;
+      --shadow: 0 10px 30px rgba(25,40,30,0.07);
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg,var(--bg-1), var(--bg-2));
+      color:#0f1720;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      justify-content:center;
+      padding:36px 18px 120px;
+    }
+
+    /* -----------------------------
+       Contenedor principal
+       ----------------------------- */
+    .container{
+      width:100%;
+      max-width:var(--maxw);
+      border-radius:20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 380px 1fr;
+      gap:0;
+      min-height:540px;
+    }
+
+    /* -----------------------------
+       Sidebar izquierdo — visual
+       ----------------------------- */
+    .sidebar{
+      padding:28px;
+      background: linear-gradient(180deg, #f6fff9, #f0fdf4);
+      border-right:1px solid rgba(47,133,90,0.06);
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      align-items:center;
+      justify-content:flex-start;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      width:100%;
+    }
+    .logo{
+      width:64px;
+      height:64px;
+      border-radius:14px;
+      background:linear-gradient(135deg,var(--green-2), var(--green-3));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      font-family: 'Playfair Display', serif;
+      font-size:22px;
+      box-shadow: 0 6px 18px rgba(47,133,90,0.18);
+    }
+    .brand h1{margin:0;font-size:18px;color:var(--green-1)}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    .illustration{
+      width:100%;
+      height:220px;
+      border-radius:12px;
+      background-image: radial-gradient( circle at 10% 20%, rgba(99,179,110,0.12), transparent 5%),
+                        radial-gradient( circle at 80% 80%, rgba(154,211,162,0.10), transparent 8%),
+                        linear-gradient(180deg,#eaf8ee, #ffffff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--green-1);
+      flex-direction:column;
+      padding:18px;
+      text-align:center;
+      box-shadow: inset 0 -10px 30px rgba(47,133,90,0.02);
+      border:1px solid rgba(47,133,90,0.04);
+    }
+    .illustration svg{width:85%; height:auto; opacity:0.95}
+    .quote{font-size:13px;color:var(--muted);margin-top:8px}
+
+    .progress-card{
+      width:100%;
+      padding:14px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(250,255,250,0.5));
+      border-radius:12px;
+      border:1px solid rgba(47,133,90,0.04);
+      box-shadow: 0 6px 18px rgba(47,133,90,0.03);
+    }
+    .progress-row{display:flex;justify-content:space-between;align-items:center}
+    .meter{height:9px;background:rgba(15,23,32,0.06);border-radius:9px;overflow:hidden;margin-top:8px}
+    .meter > i{display:block;height:100%;background:linear-gradient(90deg,var(--green-2), var(--green-1));width:40%}
+
+    .controls{display:flex;gap:8px;flex-direction:column;margin-top:10px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;border:0;background:var(--green-1);color:white;font-weight:600;cursor:pointer}
+    .btn.ghost{background:transparent;color:var(--green-1);border:1px solid rgba(47,133,90,0.12)}
+
+    /* -----------------------------
+       Área principal — contenido
+       ----------------------------- */
+    .main{
+      padding:28px 34px;
+      overflow:auto;
+    }
+    header.main-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+    .titles{max-width:68%}
+    h2.title{margin:0;font-family:'Playfair Display', serif;font-size:28px;color:var(--green-1);line-height:1}
+    p.lead{margin:8px 0 0 0;color:var(--muted);font-size:14px}
+
+    .cards{display:grid;grid-template-columns: repeat(2, 1fr);gap:18px;margin-top:18px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 24px rgba(5,30,10,0.03);border:1px solid rgba(15,23,20,0.03)}
+    .card h3{margin:0 0 8px 0;color:#133a2a}
+    .card p{margin:0;color:#2b3b36}
+
+    .full{grid-column:1 / -1}
+
+    .steps{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+    .step{display:flex;gap:12px;align-items:flex-start}
+    .step .num{min-width:36px;height:36px;border-radius:10px;background:linear-gradient(180deg,var(--green-2),var(--green-1));color:white;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .step .desc{flex:1}
+
+    .tools{display:flex;gap:12px;margin-top:14px}
+    .tool{flex:1;padding:12px;border-radius:10px;background:linear-gradient(180deg,#fbfff9,#f6fff5);border:1px solid rgba(47,133,90,0.04)}
+
+    /* Modal / overlay for exercises */
+    .modal{
+      position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:22px;z-index:60
+    }
+    .modal.open{display:flex}
+    .modal-card{width:100%;max-width:720px;background:linear-gradient(180deg,#ffffff,#f7fff7);border-radius:14px;padding:24px;box-shadow:0 20px 50px rgba(17,34,20,0.2)}
+
+    /* small utils */
+    .muted{color:var(--muted)}
+    .small{font-size:13px}
+
+    footer.app-foot{margin-top:22px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* -----------------------------
+       Responsiveness
+       ----------------------------- */
+    @media (max-width:980px){
+      .container{grid-template-columns: 1fr;}
+      .sidebar{order:2;flex-direction:row;padding:16px;gap:12px;align-items:center}
+      .illustration{height:140px}
+      .main{order:1;padding:18px}
+      .cards{grid-template-columns:1fr}
+    }
+
+    @media (max-width:480px){
+      h2.title{font-size:20px}
+      .brand h1{font-size:15px}
+      .logo{width:52px;height:52px;font-size:18px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="application" aria-label="Caminata consciente - guía de salud mental">
+    <aside class="sidebar" aria-labelledby="brand-title">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">CS</div>
+        <div>
+          <h1 id="brand-title">Caminata consciente</h1>
+          <p class="small muted">Guía práctica para la salud mental</p>
+        </div>
+      </div>
+
+      <div class="illustration" aria-hidden="true">
+        <!-- SVG ilustrativo simple -->
+        <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de naturaleza">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="#a6e6b4" />
+              <stop offset="100%" stop-color="#4fb06f" />
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="600" height="400" rx="20" fill="url(#g1)" />
+          <g transform="translate(40,60) scale(0.9)" fill="#ffffff" opacity="0.95">
+            <path d="M120 220 C140 160 220 150 260 190 C300 230 340 200 380 190 C420 180 460 200 480 220 L480 260 L40 260 Z" />
+            <circle cx="80" cy="120" r="34"/>
+            <circle cx="200" cy="90" r="28"/>
+            <circle cx="360" cy="70" r="20"/>
+          </g>
+        </svg>
+        <div class="quote">"Respira. Observa. Camina."</div>
+      </div>
+
+      <div class="progress-card" aria-hidden="false">
+        <div class="progress-row">
+          <div>
+            <div class="small muted">Progreso semanal</div>
+            <div style="font-weight:700;color:#0f5132">3 sesiones</div>
+          </div>
+          <div style="text-align:right">
+            <div class="small muted">Minutos totales</div>
+            <div style="font-weight:700;color:#0f5132">78 min</div>
+          </div>
+        </div>
+        <div class="meter" aria-hidden="true">
+          <i style="width:40%"></i>
+        </div>
+        <div class="controls">
+          <button class="btn" id="start-breath">Ejercicio de Respiración</button>
+          <button class="btn ghost" id="open-tips">Consejos rápidos</button>
+        </div>
+      </div>
+
+      <div style="width:100%;display:flex;gap:8px;justify-content:space-between;align-items:center">
+        <div class="small muted">Modo noche</div>
+        <label style="display:inline-flex;align-items:center;gap:8px">
+          <input type="checkbox" id="toggle-ambient" aria-label="Activar sonidos ambientales">
+        </label>
+      </div>
+    </aside>
+
+    <main class="main" id="main-content">
+      <header class="main-head">
+        <div class="titles">
+          <h2 class="title">Caminata consciente</h2>
+          <p class="lead">Guía para conectar con la naturaleza y mejorar tu salud mental a través de paseos atencionales.</p>
+        </div>
+        <div style="text-align:right">
+          <div class="small muted">Tiempo sugerido</div>
+          <div style="font-weight:700;color:var(--green-1)">20–45 min</div>
+        </div>
+      </header>
+
+      <div class="cards">
+        <section class="card" aria-labelledby="intro">
+          <h3 id="intro">Introducción</h3>
+          <p>La caminata consciente es una práctica sencilla para volver al momento presente usando tus sentidos mientras te mueves al aire libre. Es una herramienta accesible para gestionar la ansiedad, mejorar el estado de ánimo y entrenar la atención plena.</p>
+        </section>
+
+        <section class="card" aria-labelledby="objetivo">
+          <h3 id="objetivo">Objetivo</h3>
+          <p>Reducir el estrés, aumentar la atención y fortalecer la conexión con tu entorno natural a través de paseos intencionales y atentos.</p>
+        </section>
+
+        <section class="card full" aria-labelledby="antes">
+          <h3 id="antes">Antes de salir</h3>
+          <ul>
+            <li>Elige un lugar tranquilo: parque, sendero o espacio natural cercano.</li>
+            <li>Tiempo recomendado: 20–60 minutos. Si eres principiante, inicia con 10–15 minutos.</li>
+            <li>Ropa cómoda, agua y calzado adecuado. Silencia notificaciones.</li>
+          </ul>
+        </section>
+
+        <section class="card" aria-labelledby="pasos">
+          <h3 id="pasos">Práctica paso a paso</h3>
+          <div class="steps">
+            <div class="step"><div class="num">1</div><div class="desc"><strong>Inicio y postura (1–2 min):</strong> Párate, siente los pies en el suelo y respira 3 veces de forma lenta.</div></div>
+            <div class="step"><div class="num">2</div><div class="desc"><strong>Paso consciente:</strong> Camina despacio, sin prisa, dejando que el cuerpo marque el ritmo.</div></div>
+            <div class="step"><div class="num">3</div><div class="desc"><strong>Respiración:</strong> Mantén la atención en la respiración; si la mente divaga, vuelve suavemente.</div></div>
+            <div class="step"><div class="num">4</div><div class="desc"><strong>Explora con los sentidos:</strong> Observa colores, escucha sonidos, siente texturas y huele el aire.</div></div>
+            <div class="step"><div class="num">5</div><div class="desc"><strong>Pausas:</strong> Cada pocos minutos, detente 20–30 segundos y observa con calma.</div></div>
+            <div class="step"><div class="num">6</div><div class="desc"><strong>Cierre:</strong> Agradece la experiencia y realiza 3 respiraciones profundas antes de terminar.</div></div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="ejercicios">
+          <h3 id="ejercicios">Ejercicios breves</h3>
+          <div style="display:flex;gap:10px;flex-direction:column">
+            <div class="tool">
+              <strong>Cuenta sonidos</strong>
+              <p class="small muted">Durante 2 minutos identifica 5 sonidos diferentes. Esto entrena la escucha y trae atención al presente.</p>
+            </div>
+            <div class="tool">
+              <strong>Escaneo corporal</strong>
+              <p class="small muted">Recorre mentalmente piernas, torso y hombros para liberar tensión mientras caminas.</p>
+            </div>
+            <div class="tool">
+              <strong>Encuentra un detalle</strong>
+              <p class="small muted">Elige una hoja, piedra o flor y obsérvala 1 minuto con toda tu atención.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="beneficios">
+          <h3 id="beneficios">Beneficios</h3>
+          <ul>
+            <li>Reduce la ansiedad y el estrés.</li>
+            <li>Mejora la concentración y el ánimo.</li>
+            <li>Aumenta la percepción sensorial y la conexión con el entorno.</li>
+            <li>Fortalece hábitos de autocuidado.</li>
+          </ul>
+        </section>
+
+        <section class="card full" aria-labelledby="recomendaciones">
+          <h3 id="recomendaciones">Recomendaciones prácticas</h3>
+          <p class="small muted">Sugerencias para mantener la práctica segura y efectiva:</p>
+          <ul>
+            <li>Practica 2–3 veces por semana para integrar el hábito.</li>
+            <li>Evita auriculares con música que distraiga; si usas sonido, que sea suave o sonidos de la naturaleza.</li>
+            <li>Camina en compañía solo cuando lo desees; respeta el silencio terapéutico.</li>
+            <li>Respeta la naturaleza: no dejes basura ni dañes plantas.</li>
+          </ul>
+        </section>
+
+      </div>
+
+      <footer class="app-foot">
+        <div>Guía breve • Practica con seguridad • Si tienes condiciones médicas, consulta con un profesional de la salud</div>
+      </footer>
+      <!-- Botón Volver al inicio -->
+<div style="display:flex;justify-content:center;margin:24px 0;">
+  <a href="SoulSynk.html" class="btn-return">
+    Volver al inicio
+  </a>
+</div>
+
+<style>
+  .btn-return {
+    position: relative;
+    display: inline-block;
+    padding: 14px 28px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(45deg, #2f855a, #63b36e, #9ad3a2);
+    border-radius: 12px;
+    text-decoration: none;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 18px rgba(47,133,90,0.3);
+  }
+
+  .btn-return::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: rgba(255,255,255,0.15);
+    transform: rotate(45deg) translate(-100%, -100%);
+    transition: transform 0.5s;
+  }
+
+  .btn-return:hover::before {
+    transform: rotate(45deg) translate(100%, 100%);
+  }
+
+  .btn-return:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(47,133,90,0.5);
+  }
+
+  .btn-return:active {
+    transform: scale(0.97);
+    box-shadow: 0 4px 12px rgba(47,133,90,0.4);
+  }
+</style>
+    </main>
+  </div>
+
+  <!-- Modal: Tips rápidos -->
+  <div class="modal" id="modal-tips" role="dialog" aria-modal="true" aria-labelledby="tips-title">
+    <div class="modal-card">
+      <h3 id="tips-title">Consejos rápidos</h3>
+      <p class="small muted">Ideas para potenciar tu caminata consciente</p>
+      <ul>
+        <li>Comienza con pasos cortos y respira con intención.</li>
+        <li>Si te abrumas, acorta el tiempo y vuelve mañana.</li>
+        <li>Registra una nota breve después de cada sesión: 1 línea sobre cómo te sentiste.</li>
+        <li>Lleva una botella de agua y protege tu piel con bloqueador.</li>
+      </ul>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button class="btn ghost" id="close-tips">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Plantilla de ejercicios interactivos (JS maneja la UI) -->
+  <script>
+    /* -----------------------------
+       Helpers y estado
+       ----------------------------- */
+    const $ = (sel, ctx=document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx=document) => Array.from(ctx.querySelectorAll(sel));
+
+    // Estado simple guardado en localStorage
+    const stateKey = 'caminata_consciente_state_v1';
+    const defaultState = {sessions:3, minutes:78};
+    function loadState(){
+      try{const raw = localStorage.getItem(stateKey); return raw? JSON.parse(raw): defaultState}catch(e){return defaultState}
+    }
+    function saveState(s){try{localStorage.setItem(stateKey, JSON.stringify(s))}catch(e){}}
+    let state = loadState();
+
+    // Actualiza la UI minimal
+    function renderProgress(){
+      const sessionsEl = document.querySelector('.progress-card div strong') || null;
+      // update numbers in .progress-card
+      const nodes = document.querySelectorAll('.progress-card div');
+      if(nodes.length>=2){
+        nodes[0].querySelector('div')?.remove?.();
+      }
+      // simple: set values in the top area
+      const progressCard = document.querySelector('.progress-card');
+      if(progressCard){
+        progressCard.querySelector('.progress-row div:first-child div')?.remove?.();
+      }
+      // set elements directly
+      const left = progressCard.querySelector('.progress-row div:first-child');
+      const right = progressCard.querySelector('.progress-row div:last-child');
+      if(left) left.innerHTML = `<div class="small muted">Progreso semanal</div><div style="font-weight:700;color:#0f5132">${state.sessions} sesiones</div>`;
+      if(right) right.innerHTML = `<div class="small muted">Minutos totales</div><div style="font-weight:700;color:#0f5132">${state.minutes} min</div>`;
+      const meter = document.querySelector('.meter > i');
+      if(meter){
+        const pct = Math.min(100, Math.round((state.sessions/7)*100));
+        meter.style.width = pct + '%';
+      }
+    }
+
+    renderProgress();
+
+    /* -----------------------------
+       Modal handlers
+       ----------------------------- */
+    const modal = $('#modal-tips');
+    $('#open-tips')?.addEventListener('click', ()=> modal.classList.add('open'));
+    $('#close-tips')?.addEventListener('click', ()=> modal.classList.remove('open'));
+    modal?.addEventListener('click',(e)=>{ if(e.target===modal) modal.classList.remove('open') });
+
+    /* -----------------------------
+       Ejercicio de respiración (JS + animación simple)
+       ----------------------------- */
+    let breathing = {running:false, timer:null, phase:0, count:0};
+    const breathBtn = $('#start-breath');
+    function createBreathModal(){
+      const existing = document.getElementById('breath-modal');
+      if(existing) return existing;
+      const div = document.createElement('div');
+      div.className = 'modal open';
+      div.id = 'breath-modal';
+      div.innerHTML = `
+        <div class="modal-card" style="text-align:center">
+          <h3 style="margin-top:0">Ejercicio de respiración</h3>
+          <p class="small muted">Sigue la animación para inhalar y exhalar — 4 rondas</p>
+          <div style="display:flex;align-items:center;justify-content:center;margin:18px 0">
+            <div id="breath-circle" style="width:160px;height:160px;border-radius:50%;background:linear-gradient(135deg,var(--green-3),var(--green-2));display:flex;align-items:center;justify-content:center;color:#033;box-shadow:0 10px 30px rgba(47,133,90,0.12)"></div>
+          </div>
+          <div id="breath-text" style="font-weight:700;color:#0f5132">Preparados</div>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:16px">
+            <button class="btn" id="stop-breath">Finalizar</button>
+          </div>
+        </div>`;
+      document.body.appendChild(div);
+      return div;
+    }
+
+    function startBreathing(){
+      if(breathing.running) return;
+      breathing.running = true; breathing.phase = 0; breathing.count = 0;
+      const modal = createBreathModal();
+      const circle = modal.querySelector('#breath-circle');
+      const text  = modal.querySelector('#breath-text');
+      modal.classList.add('open');
+
+      // phases: 0=inhalar(4s),1=retener(2s),2=exhalar(6s), then pause(2s) -> 14s per round
+      const phases = [ {name:'Inhala', secs:4}, {name:'Mantén', secs:2}, {name:'Exhala', secs:6}, {name:'Descansa', secs:2} ];
+      function step(){
+        const p = phases[breathing.phase % phases.length];
+        text.textContent = p.name + ' — ' + (p.secs) + 's';
+        // animate circle size
+        if(p.name==='Inhala') circle.animate([{transform:'scale(0.6)'},{transform:'scale(1.05)'}],{duration:p.secs*1000,fill:'forwards'});
+        if(p.name==='Exhala') circle.animate([{transform:'scale(1.05)'},{transform:'scale(0.6)'}],{duration:p.secs*1000,fill:'forwards'});
+
+        breathing.timer = setTimeout(()=>{
+          breathing.phase++;
+          if(breathing.phase / phases.length >= 4){
+            // finished 4 rounds
+            stopBreathing(true);
+            return;
+          }
+          step();
+        }, p.secs*1000);
+      }
+      step();
+
+      // stop button
+      $('#stop-breath')?.addEventListener('click', ()=> stopBreathing(false));
+    }
+
+    function stopBreathing(finished){
+      breathing.running = false;
+      clearTimeout(breathing.timer);
+      const modal = document.getElementById('breath-modal');
+      if(modal) modal.classList.remove('open');
+      if(modal) modal.remove();
+      // if finished naturally, increment state
+      if(finished){ state.sessions = (state.sessions||0) + 1; state.minutes = (state.minutes||0) + 5; saveState(state); renderProgress(); }
+    }
+
+    breathBtn?.addEventListener('click', startBreathing);
+
+    /* -----------------------------
+       Ambient sounds (sintético) — pequeño generador de sonido
+       ----------------------------- */
+    let audioCtx, osc, gainNode; let ambientPlaying = false;
+    function initAudio(){
+      if(audioCtx) return;
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      osc = audioCtx.createOscillator();
+      gainNode = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = 220; // base
+      gainNode.gain.value = 0.0001;
+      osc.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      osc.start();
+    }
+    const toggleAmbient = $('#toggle-ambient');
+    toggleAmbient?.addEventListener('change', (e)=>{
+      if(e.target.checked){
+        initAudio();
+        // fade in low murmur
+        gainNode.gain.linearRampToValueAtTime(0.02, audioCtx.currentTime + 1);
+        ambientPlaying = true;
+      } else {
+        if(gainNode){ gainNode.gain.linearRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6); }
+        ambientPlaying = false;
+      }
+    });
+
+    /* -----------------------------
+       Accessibility: keyboard shortcuts
+       ----------------------------- */
+    document.addEventListener('keydown', (e)=>{
+      if(e.key==='b'){
+        // iniciar ejercicio
+        startBreathing();
+      }
+      if(e.key==='t'){
+        // togglear tips
+        modal.classList.toggle('open');
+      }
+    });
+
+    /* -----------------------------
+       Small UX niceties: smooth scroll and focus trap for modal
+       ----------------------------- */
+    (function smooth(){try{document.documentElement.style.scrollBehavior='smooth'}catch(e){}})();
+
+    // trap focus inside modal when opened (tips)
+    const focusablesSelector = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+    function trapFocus(mod){
+      const focusables = Array.from(mod.querySelectorAll(focusablesSelector));
+      if(focusables.length===0) return;
+      const first = focusables[0], last = focusables[focusables.length-1];
+      mod.addEventListener('keydown', function(e){
+        if(e.key !== 'Tab') return;
+        if(e.shiftKey){ if(document.activeElement===first){ e.preventDefault(); last.focus(); } }
+        else { if(document.activeElement===last){ e.preventDefault(); first.focus(); } }
+      });
+      first.focus();
+    }
+    // when opening tips modal, trap
+    document.getElementById('open-tips')?.addEventListener('click', ()=> setTimeout(()=> trapFocus(modal), 120));
+
+    /* -----------------------------
+       Prevent accidental navigation while modal open
+       ----------------------------- */
+    window.addEventListener('beforeunload', (e)=>{
+      if(document.querySelector('.modal.open')){
+        e.preventDefault(); e.returnValue = '';
+      }
+    });
+
+    /* -----------------------------
+       Progressive enhancement: prefers-reduced-motion
+       ----------------------------- */
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(prefersReduced){
+      document.documentElement.style.setProperty('--shadow', 'none');
+    }
+
+    /* -----------------------------
+       Final: tiny easter egg confetti
+       ----------------------------- */
+    function tinyConfetti(x=window.innerWidth/2, y=100){
+      const canvas = document.createElement('canvas');
+      canvas.style.position='fixed'; canvas.style.left=0; canvas.style.top=0; canvas.style.pointerEvents='none';
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight; canvas.style.zIndex=9999;
+      document.body.appendChild(canvas);
+      const ctx = canvas.getContext('2d');
+      const pieces = [];
+      const colors = ['#2f855a','#63b36e','#a8e6b8','#f0fdf4'];
+      for(let i=0;i<30;i++) pieces.push({x,y,dx:(Math.random()-0.5)*6,dy:(Math.random()*-6)-2,ang:Math.random()*Math.PI*2, size:4+Math.random()*6, c:colors[Math.floor(Math.random()*colors.length)]});
+      let t=0;
+      function draw(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        pieces.forEach(p=>{ p.x+=p.dx; p.dy+=0.2; p.y+=p.dy; p.ang+=0.1; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.ang); ctx.fillStyle=p.c; ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size); ctx.restore(); });
+        t++; if(t>180){ canvas.remove(); return; } requestAnimationFrame(draw);
+      }
+      draw();
+    }
+    // quick confetti when finishing breath exercise
+    const origStop = stopBreathing;
+    stopBreathing = function(finished){
+      origStop.call(this, finished);
+      if(finished) tinyConfetti();
+    }
+
+    // small analytics: store session each minute (simulate, do not send anywhere)
+    setInterval(()=>{ if(document.hasFocus()){
+      state.minutes = Math.max(state.minutes||0, 0); saveState(state);
+    } }, 60000);
+
+  </script>
+</body>
+</html>

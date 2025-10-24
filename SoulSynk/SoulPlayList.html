@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ZenTunes - Relaxing Music Playlist</title>
+  <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Feather icons -->
+  <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap');
+    body { font-family: 'Quicksand', sans-serif; }
+    .favorited { color: #dc2626 !important; } /* rojo cuando es favorito */
+  </style>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-gradient-to-br from-blue-50 to-indigo-50 min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <header class="flex flex-col items-center mb-12">
+      <div class="bg-white/80 backdrop-blur-lg p-4 rounded-full shadow-lg mb-4">
+        <i data-feather="music" class="w-12 h-12 text-blue-500"></i>
+      </div>
+      <h1 class="text-4xl font-bold text-center text-blue-800">Relax</h1>
+    </header>
+
+    <!-- Player -->
+    <div class="bg-white rounded-2xl shadow-xl overflow-hidden mb-8">
+      <div class="p-6">
+        <div class="flex items-center space-x-4 mb-6">
+          <div class="flex-shrink-0">
+            <img id="playerCover" src="http://static.photos/nature/200x200/42" alt="Album cover" class="w-20 h-20 rounded-xl shadow-md">
+          </div>
+          <div class="flex-grow">
+            <h2 id="playerTitle" class="text-xl font-semibold text-gray-800">Morning Dew</h2>
+            <p id="playerArtist" class="text-emerald-600">Nature Sounds Collective</p>
+          </div>
+          <button id="favoriteBtn" aria-label="Marcar favorito" class="text-blue-600 hover:text-blue-800 rounded-full p-3 transition-all">
+            <i id="heartIcon" data-feather="heart" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <audio id="mainPlayer" class="w-full mb-4" controls>
+          <source id="mainSource" src="https://huggingface.co/spaces/Jungkoo0k/zentunes-relaxing-melodies/resolve/main/audio/Rain-Lee%20%20%20Topic-1760742176237.mp3" type="audio/mpeg">
+          Tu navegador no soporta audio HTML5.
+        </audio>
+
+        <div class="flex items-center justify-center space-x-6 mt-6">
+          <button id="prevBtn" class="text-blue-600 hover:text-blue-800 p-2 rounded-full hover:bg-blue-100">
+            <i data-feather="skip-back" class="w-6 h-6"></i>
+          </button>
+          <button id="playPauseBtn" class="bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-full shadow-md hover:shadow-lg">
+            <i id="playPauseIcon" data-feather="play" class="w-8 h-8"></i>
+          </button>
+          <button id="nextBtn" class="text-blue-600 hover:text-blue-800 p-2 rounded-full hover:bg-blue-100">
+            <i data-feather="skip-forward" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Playlist con buscador y filtros -->
+    <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-semibold text-gray-800">Relaxation Playlist</h2>
+          <div class="flex items-center space-x-3">
+            <input id="searchInput" type="search" placeholder="Buscar por título o artista..." class="px-3 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-300">
+            <button id="shuffleBtn" class="text-blue-600 hover:text-blue-800 flex items-center space-x-1">
+              <i data-feather="shuffle" class="w-4 h-4"></i><span class="text-sm">Shuffle</span>
+            </button>
+            <button id="favoritesFilterBtn" class="text-red-500 hover:text-red-700 flex items-center space-x-1">
+              <i data-feather="heart" class="w-4 h-4"></i><span class="text-sm">Favoritos</span>
+            </button>
+          </div>
+        </div>
+
+        <ul id="playlist" class="divide-y divide-gray-100"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Favoritos -->
+  <div id="favoritesModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-xl shadow-xl p-6 w-80 max-h-[80vh] overflow-y-auto">
+      <h3 class="text-xl font-semibold mb-4 text-blue-700 flex items-center">
+        <i data-feather="heart" class="w-5 h-5 mr-2 text-red-500"></i>Mis Favoritos
+      </h3>
+      <ul id="favoritesList" class="divide-y divide-gray-200"></ul>
+      <div class="mt-4 text-center">
+        <button id="closeFavorites" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow-md">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra inferior -->
+  <div class="fixed bottom-0 left-0 right-0 bg-white shadow-lg border-t border-gray-200">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center">
+      <div class="flex-shrink-0 mr-4">
+        <img id="nowPlayingCover" src="http://static.photos/nature/80x80/42" class="w-12 h-12 rounded-lg">
+      </div>
+      <div class="flex-grow">
+        <p id="nowPlayingTitle" class="font-medium text-gray-800">Morning Dew</p>
+        <p id="nowPlayingArtist" class="text-sm text-blue-600">Nature Sounds Collective</p>
+      </div>
+      <div class="flex items-center space-x-4">
+        <button id="miniPrev" class="text-blue-600 hover:text-blue-800 p-2 rounded-full hover:bg-blue-100">
+          <i data-feather="skip-back" class="w-5 h-5"></i>
+        </button>
+        <button id="miniPlayPause" class="text-blue-600 hover:text-blue-800 p-2 rounded-full hover:bg-blue-100">
+          <i id="miniPlayPauseIcon" data-feather="play" class="w-5 h-5"></i>
+        </button>
+        <button id="miniNext" class="text-blue-600 hover:text-blue-800 p-2 rounded-full hover:bg-blue-100">
+          <i data-feather="skip-forward" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <!-- Botón para cerrar la barra inferior -->
+<button id="closeNowPlaying" aria-label="Cerrar barra de reproducción"
+  class="text-gray-400 hover:text-red-500 p-2 rounded-full transition-all ml-4">
+  <i data-feather="x" class="w-5 h-5"></i>
+</button>
+
+    </div>
+  </div>
+
+  <script>
+    feather.replace();
+
+    const tracks = [
+      { title: "Rain", artist: "Lee", src: "https://huggingface.co/spaces/Jungkoo0k/zentunes-relaxing-melodies/resolve/main/audio/Rain-Lee%20%20%20Topic-1760742176237.mp3", cover: "http://static.photos/nature/200x200/42" },
+      { title: "Hopeless Romantic", artist: "Yusei", src: "https://huggingface.co/spaces/Jungkoo0k/zentunes-relaxing-melodies/resolve/main/audio/Hopeless%20Romantic%20%20%20Yusei-Yusei%20%20%20Topic-1760742117898.mp3", cover: "http://static.photos/nature/200x200/43" },
+      { title: "Vámonos a Marte", artist: "Kevin Kaarl", src: "https://huggingface.co/spaces/Jungkoo0k/zentunes-relaxing-melodies/resolve/main/audio/V%C3%A1monos%20a%20Marte-Kevin%20Kaarl-1760742293302.mp3", cover: "http://static.photos/nature/200x200/44" },
+      { title: "Equilíbrio", artist: "Jason Dos Santos", src: "https://huggingface.co/spaces/Jungkoo0k/zentunes-relaxing-melodies/resolve/main/audio/Equil%C3%ADbrio-Jason%20Dos%20Santos%20%20%20Topic-1760742519259.mp3", cover: "http://static.photos/nature/200x200/45" },
+      { title: "[oops]", artist: "potsu", src: "https://huggingface.co/spaces/Jungkoo0k/zentunes-relaxing-melodies/resolve/main/audio/[oops]-potsu-1760741800481.mp3", cover: "http://static.photos/nature/200x200/46" },
+      { title: "Hierba", artist: "KevGee", src: "https://huggingface.co/spaces/Jungkoo0k/zentunes-relaxing-melodies/resolve/main/audio/Hierba-KevGee-1760742253418.mp3", cover: "http://static.photos/nature/200x200/47" },
+      { title: "Forest Whisper", artist: "VibeVault5", src: "audio/forestwhisper.mp3", cover: "https://picsum.photos/200/200?random=50" },
+      { title: "Dreamscape", artist: "lofidreams", src: "audio/dreamscape.mp3", cover: "https://picsum.photos/200/200?random=51" },
+      { title: "Ocean Breath", artist: "adiiswanto", src: "audio/oceanbreath.mp3", cover: "https://picsum.photos/200/200?random=52" },
+      { title: "Evening Glow", artist: "ChilltapeFM", src: "audio/eveningglow.mp3", cover: "https://picsum.photos/200/200?random=53" },
+      { title: "Gentle Rain", artist: "u_ja5ck2ywtl", src: "audio/gentlerain.mp3", cover: "https://picsum.photos/200/200?random=54" },
+      { title: "Aurora", artist: "oceaniprofondi", src: "audio/aurora.mp3", cover: "https://picsum.photos/200/200?random=55" }
+    ];
+
+    const player = document.getElementById('mainPlayer');
+    const mainSource = document.getElementById('mainSource');
+    const playerCover = document.getElementById('playerCover');
+    const playerTitle = document.getElementById('playerTitle');
+    const playerArtist = document.getElementById('playerArtist');
+    const nowCover = document.getElementById('nowPlayingCover');
+    const nowTitle = document.getElementById('nowPlayingTitle');
+    const nowArtist = document.getElementById('nowPlayingArtist');
+    const playPauseIcon = document.getElementById('playPauseIcon');
+    const miniPlayPauseIcon = document.getElementById('miniPlayPauseIcon');
+    const favoriteBtn = document.getElementById('favoriteBtn');
+    const nowPlayingBar = document.querySelector('.fixed.bottom-0'); 
+const closeNowPlaying = document.getElementById('closeNowPlaying')
+    const searchInput = document.getElementById('searchInput');
+    const playlistEl = document.getElementById('playlist');
+
+    let currentTrack = 0;
+    let favorites = JSON.parse(localStorage.getItem('zt_favorites') || '[]');
+    let showingFavorites = false;
+
+    function buildPlaylist(list = tracks) {
+      playlistEl.innerHTML = '';
+      list.forEach((t, idx) => {
+        const li = document.createElement('li');
+        li.className = "py-4 flex items-center hover:bg-blue-50 px-3 rounded-lg cursor-pointer";
+        li.innerHTML = `
+          <div class="flex-shrink-0 mr-4">
+            <button class="play-btn text-blue-600 hover:text-blue-800 p-2 rounded-full hover:bg-blue-100" data-index="${idx}">
+              <i data-feather="play" class="w-5 h-5"></i>
+            </button>
+          </div>
+          <div class="flex-grow min-w-0">
+            <p class="text-sm font-medium text-gray-800 truncate">${t.title}</p>
+            <p class="text-sm text-blue-600 truncate">${t.artist}</p>
+          </div>`;
+        playlistEl.appendChild(li);
+      });
+      feather.replace();
+    }
+
+    function filterPlaylist() {
+      const q = searchInput.value.trim().toLowerCase();
+      const source = showingFavorites ? tracks.filter(t => favorites.includes(t.src)) : tracks;
+      const filtered = source.filter(t => (t.title + ' ' + t.artist).toLowerCase().includes(q));
+      buildPlaylist(filtered);
+    }
+
+    function updateNowPlayingUI() {
+      const track = tracks[currentTrack];
+      playerCover.src = track.cover;
+      playerTitle.textContent = track.title;
+      playerArtist.textContent = track.artist;
+      nowCover.src = track.cover;
+      nowTitle.textContent = track.title;
+      nowArtist.textContent = track.artist;
+      favoriteBtn.classList.toggle('favorited', favorites.includes(track.src));
+    }
+
+    function saveFavorites() {
+      localStorage.setItem('zt_favorites', JSON.stringify(favorites));
+    }
+
+    function playTrack(index, playImmediately = true) {
+      currentTrack = index;
+      mainSource.src = tracks[currentTrack].src;
+      player.load();
+      updateNowPlayingUI();
+      if (playImmediately) player.play().catch(err => console.warn(err));
+    }
+
+    function changeTrack(d) {
+      currentTrack = (currentTrack + d + tracks.length) % tracks.length;
+      playTrack(currentTrack);
+    }
+
+    function togglePlayPause() { player.paused ? player.play() : player.pause(); }
+
+    player.addEventListener('play', () => { playPauseIcon.setAttribute('data-feather','pause'); miniPlayPauseIcon.setAttribute('data-feather','pause'); feather.replace(); });
+    player.addEventListener('pause', () => { playPauseIcon.setAttribute('data-feather','play'); miniPlayPauseIcon.setAttribute('data-feather','play'); feather.replace(); });
+    player.addEventListener('ended', () => changeTrack(1));
+
+    document.getElementById('prevBtn').onclick = () => changeTrack(-1);
+    document.getElementById('nextBtn').onclick = () => changeTrack(1);
+    document.getElementById('playPauseBtn').onclick = togglePlayPause;
+    document.getElementById('miniPrev').onclick = () => changeTrack(-1);
+    document.getElementById('miniNext').onclick = () => changeTrack(1);
+    document.getElementById('miniPlayPause').onclick = togglePlayPause;
+
+    favoriteBtn.onclick = () => {
+      const id = tracks[currentTrack].src;
+      favorites.includes(id) ? favorites = favorites.filter(x => x !== id) : favorites.push(id);
+      updateNowPlayingUI(); saveFavorites();
+    };
+
+    playlistEl.onclick = e => {
+      const btn = e.target.closest('button.play-btn');
+      if (!btn) return;
+      const idx = Number(btn.dataset.index);
+      playTrack(idx);
+    };
+
+    document.getElementById('shuffleBtn').onclick = () => {
+      for (let i = tracks.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [tracks[i], tracks[j]]=[tracks[j], tracks[i]]; }
+      buildPlaylist(tracks);
+    };
+
+    // --- FAVORITOS FILTRO ---
+    const favFilterBtn = document.getElementById('favoritesFilterBtn');
+    favFilterBtn.onclick = () => {
+      showingFavorites = !showingFavorites;
+      favFilterBtn.classList.toggle('text-red-700', showingFavorites);
+      const favTracks = showingFavorites ? tracks.filter(t => favorites.includes(t.src)) : tracks;
+      buildPlaylist(favTracks);
+    };
+
+    // --- MODAL FAVORITOS ---
+    const favModal = document.getElementById('favoritesModal');
+    const favList = document.getElementById('favoritesList');
+    const closeFav = document.getElementById('closeFavorites');
+    favoriteBtn.addEventListener('dblclick', () => {
+      favList.innerHTML = '';
+      const favTracks = tracks.filter(t => favorites.includes(t.src));
+      if (favTracks.length === 0) {
+        favList.innerHTML = '<p class="text-gray-500 text-center py-4">Aún no tienes canciones favoritas ❤️</p>';
+      } else {
+        favTracks.forEach(t => favList.innerHTML += `<li class="py-3"><p class="font-medium">${t.title}</p><p class="text-sm text-blue-600">${t.artist}</p></li>`);
+      }
+      favModal.classList.remove('hidden');
+      feather.replace();
+    });
+    closeFav.onclick = () => favModal.classList.add('hidden');
+    favModal.onclick = e => { if (e.target === favModal) favModal.classList.add('hidden'); };
+
+    searchInput.oninput = filterPlaylist;
+
+    buildPlaylist(tracks);
+    playTrack(0, false);
+
+// Cerrar la barra inferior
+closeNowPlaying.addEventListener('click', () => {
+  player.pause(); // Detiene la reproducción
+  nowPlayingBar.style.display = 'none'; // Oculta la barra
+});
+
+// Mostrar la barra automáticamente cuando se reproduce algo
+player.addEventListener('play', () => {
+  nowPlayingBar.style.display = 'block';
+});
+
+function openMain() {
+      window.location.href = "SoulSynk.html"; // Ajusta al nombre real de tu archivo principal
+    }
+
+    function openDiary() {
+      window.location.href = "SoulDiary.html"; // Ajusta a la ruta real
+    }
+
+    function openRelax() {
+      window.location.href = "SoulPlayList.html"; // Ajusta a la ruta real
+    }
+
+    function openSettings() {
+      window.location.href = "Configuracion.html"; // Ajusta a la ruta real (sin tilde)
+    }
+
+  </script>
+
+<!-- Menú de navegación inferior (SoulSynk) -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 py-3 px-6 flex justify-around">
+    <button onclick="openMain()" class="text-gray-500 hover:text-blue-500 flex flex-col items-center">
+      <i class="fas fa-home text-xl mb-1"></i>
+      <span class="text-xs">Inicio</span>
+    </button>
+    <button onclick="openDiary()" class="text-gray-500 hover:text-blue-500 flex flex-col items-center">
+      <i class="fas fa-book text-xl mb-1"></i>
+      <span class="text-xs">Diario</span>
+    </button>
+    <button onclick="openRelax()" class="text-blue-500 flex flex-col items-center">
+      <i class="fas fa-music text-xl mb-1"></i>
+      <span class="text-xs">Relax</span>
+    </button>
+    <button onclick="openSettings()" class="text-gray-500 hover:text-blue-500 flex flex-col items-center">
+      <i class="fas fa-cog text-xl mb-1"></i>
+      <span class="text-xs">Ajustes</span>
+    </button>
+  </nav>
+
+
+</body>
+</html>
